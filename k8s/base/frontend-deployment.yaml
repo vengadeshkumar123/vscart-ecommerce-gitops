@@ -25,7 +25,7 @@ spec:
         - name: ecr-registry-secret
       containers:
         - name: frontend
-          image: 113056210430.dkr.ecr.ap-south-1.amazonaws.com/vscart-frontend:bootstrap
+          image: 113056210430.dkr.ecr.ap-south-1.amazonaws.com/vscart-frontend:2-dbdc32e86920
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
