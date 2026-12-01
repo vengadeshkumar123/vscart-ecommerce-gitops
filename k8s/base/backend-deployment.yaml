@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -5,50 +6,63 @@ metadata:
   namespace: vscart-app
   labels:
     app: vscart-backend
+
 spec:
   replicas: 2
   revisionHistoryLimit: 5
+
   strategy:
     type: RollingUpdate
     rollingUpdate:
       maxSurge: 1
       maxUnavailable: 0
+
   selector:
     matchLabels:
       app: vscart-backend
+
   template:
     metadata:
       labels:
         app: vscart-backend
+
     spec:
       imagePullSecrets:
         - name: ecr-registry-secret
+
       containers:
         - name: backend
           image: 113056210430.dkr.ecr.ap-south-1.amazonaws.com/vscart-backend:2-dbdc32e86920
           imagePullPolicy: IfNotPresent
+
           ports:
             - name: http
               containerPort: 5000
+              protocol: TCP
+
           envFrom:
             - configMapRef:
                 name: vscart-config
+
           env:
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
                   name: vscart-db-secret
                   key: DB_USER
+
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: vscart-db-secret
                   key: DB_PASSWORD
+
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
                   name: vscart-db-secret
                   key: JWT_SECRET
+
           readinessProbe:
             httpGet:
               path: /api/ready
@@ -57,6 +71,7 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 3
             failureThreshold: 3
+
           livenessProbe:
             httpGet:
               path: /api/health
@@ -64,6 +79,7 @@ spec:
             initialDelaySeconds: 20
             periodSeconds: 20
             timeoutSeconds: 3
+
           resources:
             requests:
               cpu: 100m
