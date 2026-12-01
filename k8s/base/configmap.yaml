@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: vscart-config
-  namespace: vscart
+  namespace: vscart-app
 data:
   NODE_ENV: "production"
   PORT: "5000"
