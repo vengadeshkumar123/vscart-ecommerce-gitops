@@ -70,7 +70,7 @@ pipeline {
       when { expression { env.SKIP_CI != 'true' } }
       steps {
         withCredentials([usernamePassword(
-          credentialsId: 'github-repo-write',
+          credentialsId: 'passwd',
           usernameVariable: 'GITHUB_USER',
           passwordVariable: 'GITHUB_TOKEN'
         )]) {
