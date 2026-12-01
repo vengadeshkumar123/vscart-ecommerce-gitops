@@ -4,16 +4,15 @@ metadata:
   name: vscart-ingress
   namespace: vscart-app
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/proxy-body-size: "2m"
+    cert-manager.io/cluster-issuer: letsencrypt-staging
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   tls:
     - hosts:
-        - REPLACE_WITH_DUCKDNS_HOSTNAME
+        - vscart.duckdns.org
       secretName: vscart-tls
   rules:
-    - host: REPLACE_WITH_DUCKDNS_HOSTNAME
+    - host: vscart.duckdns.org
       http:
         paths:
           - path: /
