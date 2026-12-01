@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: vscart-frontend
-  namespace: vscart
+  namespace: vscart-app
   labels:
     app: vscart-frontend
 spec:
