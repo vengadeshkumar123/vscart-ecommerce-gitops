@@ -1,0 +1,13 @@
+{
+  "name": "vscart-ecommerce-gitops",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "check:server": "node --check server/server.js && node --check server/seed.js",
+    "seed": "npm run seed --prefix server",
+    "validate:k8s": "bash scripts/validate-k8s.sh"
+  }
+}

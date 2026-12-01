@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /checkout
+Disallow: /orders
+Sitemap: https://REPLACE_WITH_DUCKDNS_HOSTNAME/sitemap.xml
